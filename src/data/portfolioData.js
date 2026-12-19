@@ -1,9 +1,9 @@
 export const profile = {
   name: "DEEPICKAA RAMAN",
-  role: "Full-Stack Developer & CS Undergrad",
+  role: "Full-Stack Developer & IT Undergrad",
   tagline: "Building practical web applications, security/monitoring tools, and full-stack software.",
   location: "Chennai, India",
-  email: "deepickaa.raman@gmail.com",
+  email: "deepickaaraman@gmail.com",
   github: "https://github.com/yourusername",
   linkedin: "https://linkedin.com/in/yourusername",
   resumeUrl: "/resume.pdf",

@@ -1,4 +1,4 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Code2 } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 
 export default function Projects() {
@@ -37,14 +37,14 @@ export default function Projects() {
                 </div>
 
                 <div className="mt-5 flex items-center gap-4 border-t border-zinc-800/80 pt-4 text-sm">
-                  {project.github && (
+                  {project.Code2 && (
                     <a
-                      href={project.github}
+                      href={project.Code2}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-white"
                     >
-                      <Github className="h-4 w-4" />
+                      <Code2 className="h-4 w-4" />
                       Source
                     </a>
                   )}

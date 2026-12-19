@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Linkedin, FileText } from 'lucide-react';
+import { ArrowUpRight, Code2, Briefcase, FileText } from 'lucide-react';
 import { profile } from '../data/portfolioData';
 
 export default function Hero() {
@@ -39,22 +39,22 @@ export default function Hero() {
 
         <div className="ml-auto flex items-center gap-3 sm:ml-2">
           <a
-            href={profile.github}
+            href={profile.Code2}
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
+            aria-label="Code2"
             className="rounded-md border border-zinc-800 p-2.5 text-zinc-400 transition hover:border-zinc-700 hover:text-white"
           >
-            <Github className="h-4 w-4" />
+            <Code2 className="h-4 w-4" />
           </a>
           <a
-            href={profile.linkedin}
+            href={profile.Briefcase}
             target="_blank"
             rel="noreferrer"
-            aria-label="LinkedIn"
+            aria-label="Briefcase"
             className="rounded-md border border-zinc-800 p-2.5 text-zinc-400 transition hover:border-zinc-700 hover:text-white"
           >
-            <Linkedin className="h-4 w-4" />
+            <Briefcase className="h-4 w-4" />
           </a>
         </div>
       </div>
