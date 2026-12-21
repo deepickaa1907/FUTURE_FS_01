@@ -1,116 +1,158 @@
 import { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Send, Mail, MapPin, CheckCircle2, AlertCircle } from 'lucide-react';
 import { profile } from '../data/portfolioData';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [status, setStatus] = useState({ type: 'idle', text: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('loading');
+    setSubmitting(true);
+    setStatus({ type: 'idle', text: '' });
 
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      const res = await fetch(`${apiUrl}/api/contact`, {
+      const apiBase = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${apiBase}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
 
-      if (!res.ok) throw new Error('Failed to send message');
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to send message');
+      }
 
-      setStatus('success');
+      setStatus({ type: 'success', text: 'Message sent and saved.' });
       setForm({ name: '', email: '', message: '' });
     } catch (err) {
-      console.error(err);
-      setStatus('error');
+      setStatus({ type: 'error', text: err.message || 'Something went wrong.' });
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="border-t border-zinc-800/80 py-20">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="grid gap-12 md:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Get in Touch</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              Have an internship opportunity, freelance project, or technical question? Send a message directly—it goes straight to my inbox and database.
-            </p>
-            <div className="mt-6 space-y-2 text-sm text-zinc-300">
-              <p>
-                <span className="text-zinc-500">Email:</span> {profile.email}
-              </p>
-              <p>
-                <span className="text-zinc-500">Location:</span> {profile.location}
-              </p>
+    <section id="contact" className="border-t border-white py-20">      <div className="mx-auto max-w-5xl px-6">
+        <h2 className="text-2xl font-bold tracking-tight text-[#6a0920] sm:text-3xl">
+          Get to Know & Contact
+        </h2>
+        <p className="mt-2 text-sm text-[#6a0920]/80">
+          Open to internships, entry-level software roles, and project collaborations.
+        </p>
+
+        <div className="mt-8 grid gap-8 md:grid-cols-5">
+          <div className="space-y-4 md:col-span-2">
+            <div className="rounded-xl border border-[#5c0e98]/35 bg-[#e2b8bf]/80 p-5">
+              <div className="flex items-center gap-2.5 text-sm font-medium text-[#6a0920]">
+                <Mail className="h-4 w-4 text-[#5c0e98]" />
+                <span>Email</span>
+              </div>
+              <a
+                href={`mailto:${profile.email}`}
+                className="mt-2 block text-sm text-[#6a0920]/85 transition hover:text-[#eba0ec]"
+              >
+                {profile.email}
+              </a>
+            </div>
+
+            <div className="rounded-xl border border-[#5c0e98]/35 bg-[#e2b8bf]/80 p-5">
+              <div className="flex items-center gap-2.5 text-sm font-medium text-[#6a0920]">
+                <MapPin className="h-4 w-4 text-[#5c0e98]" />
+                <span>Location</span>
+              </div>
+              <p className="mt-2 text-sm text-[#6a0920]/85">{profile.location}</p>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-zinc-800/90 bg-[#0b0c0f] p-6">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 rounded-xl border border-[#5c0e98]/35 bg-[#e2b8bf]/80 p-6 md:col-span-3"
+          >
             <div>
-              <label htmlFor="name" className="block text-xs font-medium text-zinc-400">
-                Name
+              <label
+                htmlFor="name"
+                className="block text-xs font-medium text-[#6a0920]"
+              >
+                Your Name
               </label>
               <input
                 id="name"
+                name="name"
                 type="text"
                 required
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Jane Doe"
-                className="mt-1.5 w-full rounded-md border border-zinc-800 bg-zinc-900/70 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                onChange={handleChange}
+                placeholder="Enter your name"
+                className="mt-1.5 w-full rounded-md border border-[#5c0e98]/40 bg-[#e2b8bf]/60 px-3.5 py-2.5 text-sm text-[#6a0920] placeholder-[#6a0920]/55 outline-none transition focus:border-[#eba0ec]"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-xs font-medium text-zinc-400">
-                Email
+              <label
+                htmlFor="email"
+                className="block text-xs font-medium text-[#6a0920]"
+              >
+                Your Email
               </label>
               <input
                 id="email"
+                name="email"
                 type="email"
                 required
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="jane@company.com"
-                className="mt-1.5 w-full rounded-md border border-zinc-800 bg-zinc-900/70 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                onChange={handleChange}
+                placeholder="you@example.com"
+                className="mt-1.5 w-full rounded-md border border-[#5c0e98]/40 bg-[#e2b8bf]/60 px-3.5 py-2.5 text-sm text-[#6a0920] placeholder-[#6a0920]/55 outline-none transition focus:border-[#eba0ec]"
               />
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-xs font-medium text-zinc-400">
+              <label
+                htmlFor="message"
+                className="block text-xs font-medium text-[#6a0920]"
+              >
                 Message
               </label>
               <textarea
                 id="message"
+                name="message"
                 rows={4}
                 required
                 value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                onChange={handleChange}
                 placeholder="Tell me about the role or project..."
-                className="mt-1.5 w-full rounded-md border border-zinc-800 bg-zinc-900/70 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#5c0e98]/40 bg-[#e2b8bf]/60 px-3.5 py-2.5 text-sm text-[#6a0920] placeholder-[#6a0920]/55 outline-none transition focus:border-[#eba0ec]"
               />
             </div>
 
             <button
               type="submit"
-              disabled={status === 'loading'}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 disabled:opacity-50"
+              disabled={submitting}
+              className="inline-flex items-center gap-2 rounded-md border border-[#5c0e98] bg-[#5c0e98] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#eba0ec] hover:bg-[#eba0ec] hover:text-[#6a0920] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              {status === 'loading' ? 'Sending...' : 'Send Message'}
+              {submitting ? 'Sending...' : 'Send Message'}
             </button>
 
-            {status === 'success' && (
-              <p className="flex items-center gap-2 text-xs text-emerald-400">
-                <CheckCircle2 className="h-4 w-4" /> Message received! I will get back to you soon.
-              </p>
+            {status.type === 'success' && (
+              <div className="flex items-center gap-2 text-sm text-[#5c0e98]">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>{status.text}</span>
+              </div>
             )}
-            {status === 'error' && (
-              <p className="flex items-center gap-2 text-xs text-red-400">
-                <AlertCircle className="h-4 w-4" /> Could not reach the server. Check if the backend is running.
-              </p>
+
+            {status.type === 'error' && (
+              <div className="flex items-center gap-2 text-sm text-[#6a0920]">
+                <AlertCircle className="h-4 w-4" />
+                <span>{status.text}</span>
+              </div>
             )}
           </form>
         </div>

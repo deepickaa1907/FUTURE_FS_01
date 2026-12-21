@@ -3,11 +3,10 @@ import { projects } from '../data/portfolioData';
 
 export default function Projects() {
   return (
-    <section id="projects" className="border-t border-zinc-800/80 py-20">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="projects" className="border-t border-white py-20">      <div className="mx-auto max-w-5xl px-6">
         <div className="mb-12">
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Selected Work</h2>
-          <p className="mt-2 text-sm text-zinc-400">
+          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl"style={{ color: 'rgb(106, 9, 32)' }}>Projects Done</h2>
+          <p className="mt-2 text-sm text-zinc-400"style={{ color: 'rgb(106, 9, 32)' }}>
             Full-stack applications, security tools, and software engineering builds.
           </p>
         </div>

@@ -3,59 +3,93 @@ import { profile } from '../data/portfolioData';
 
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-5xl px-6 pt-20 pb-24 md:pt-28 md:pb-32">
-      <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-3 py-1 text-xs text-zinc-400">
-        <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
-        Available for Full-Stack Internships & Projects
-      </div>
+    <section className="relative overflow-hidden">
+      <div className="pointer-events-none absolute left-1/4 top-1/4 -z-40 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#eba0ec]/25 blur-[120px]" />
+      <div className="pointer-events-none absolute right-1/4 top-1/3 -z-40 h-[300px] w-[300px] rounded-full bg-[#5c0e98]/15 blur-[100px]" />
 
-      <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">
-        Hi, I’m {profile.name}.
-        <span className="mt-2 block text-zinc-400">{profile.role}.</span>
-      </h1>
+      <div className="mx-auto max-w-5xl px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#5c0e98]/35 bg-[#5c0e98]/10 px-3 py-1 text-xs text-[#5c0e98]">
+          <span className="h-2 w-2 rounded-full bg-[#5c0e98]"></span>
+          Available for Full-Stack Internships & Projects
+        </div>
 
-      <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-        {profile.tagline}
-      </p>
-
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <a
-          href="#projects"
-          className="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+        <h1
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`);
+            e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`);
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.setProperty('--x', `-500px`);
+            e.currentTarget.style.setProperty('--y', `-500px`);
+          }}
+          className="group relative mt-6 cursor-default text-4xl font-bold tracking-tight sm:text-6xl"
+          style={{ '--x': '-500px', '--y': '-500px' }}
         >
-          View Projects
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
+          <span className="text-[#67071f]">Hi, I’m {profile.name}.</span>
+          <span className="mt-2 block text-[#67071f]/80">{profile.role}.</span>
 
-        <a
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/80 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800"
-        >
-          <FileText className="h-4 w-4 text-zinc-400" />
-          Download CV
-        </a>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 select-none opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{
+              background:
+                'radial-gradient(160px circle at var(--x) var(--y), #eba0ec 0%, rgba(235, 160, 236, 0.7) 40%, rgba(92, 14, 152, 0.25) 70%, transparent 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            <span className="block">Hi, I’m {profile.name}.</span>
+            <span className="mt-2 block">{profile.role}.</span>
+          </span>
+        </h1>
 
-        <div className="ml-auto flex items-center gap-3 sm:ml-2">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#67071f]/85 sm:text-lg">
+          {profile.tagline}
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
-            href={profile.Code2}
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-md border border-[#5c0e98] bg-[#5c0e98] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#eba0ec] hover:bg-[#eba0ec] hover:text-[#67071f]"
+          >
+            View Projects
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+
+          <a
+            href={profile.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="Code2"
-            className="rounded-md border border-zinc-800 p-2.5 text-zinc-400 transition hover:border-zinc-700 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-md border border-[#5c0e98] bg-[#5c0e98]/10 px-5 py-2.5 text-sm font-medium text-[#5c0e98] transition hover:border-[#eba0ec] hover:bg-[#eba0ec]/25 hover:text-[#67071f]"
           >
-            <Code2 className="h-4 w-4" />
+            <FileText className="h-4 w-4" />
+            Download CV
           </a>
-          <a
-            href={profile.Briefcase}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Briefcase"
-            className="rounded-md border border-zinc-800 p-2.5 text-zinc-400 transition hover:border-zinc-700 hover:text-white"
-          >
-            <Briefcase className="h-4 w-4" />
-          </a>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="inline-flex items-center gap-2 rounded-md border border-[#5c0e98]/45 bg-[#5c0e98]/10 px-3 py-2 text-sm text-[#5c0e98] transition hover:border-[#eba0ec] hover:bg-[#eba0ec]/25 hover:text-[#67071f]"
+            >
+              <Code2 className="h-4 w-4" />
+              GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex items-center gap-2 rounded-md border border-[#5c0e98]/45 bg-[#5c0e98]/10 px-3 py-2 text-sm text-[#5c0e98] transition hover:border-[#eba0ec] hover:bg-[#eba0ec]/25 hover:text-[#67071f]"
+            >
+              <Briefcase className="h-4 w-4" />
+              LinkedIn
+            </a>
+          </div>
         </div>
       </div>
     </section>
